@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Meal | Food Delivery</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --green: #247a52;
+      --dark: #183b2d;
+      --sand: #f4eee2;
+      --cream: #fffaf2;
+      --text: #26352d;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 7%;
+      background: white;
+      box-shadow: 0 2px 12px #00000012;
+    }
+
+    nav a {
+      color: var(--green);
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+    }
+
+    nav .brand {
+      margin: 0;
+      font-size: 23px;
+      color: var(--dark);
+    }
+
+    main {
+      min-height: 75vh;
+    }
+
+    .mid {
+      text-align: center;
+      padding: 30px 10px 5px;
+    }
+
+    .logo {
+      width: 130px;
+      height: 90px;
+      object-fit: contain;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 45px 20px;
+      background: var(--sand);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      margin: 15px auto 25px;
+      max-width: 600px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      padding: 11px 18px;
+      margin: 5px;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: var(--dark);
+    }
+
+    .btn.alt {
+      background: var(--dark);
+    }
+
+    .bands {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 35px 7%;
+    }
+
+    .bands div {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px #0000000c;
+    }
+
+    .bands h3 {
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .login {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      max-width: 950px;
+      margin: 50px auto;
+      padding: 20px;
+      align-items: center;
+    }
+
+    .side {
+      background: var(--dark);
+      color: white;
+      padding: 50px 30px;
+      border-radius: 15px;
+    }
+
+    .side h1 {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px #00000012;
+    }
+
+    .panel .logo {
+      display: block;
+      margin: 0 auto 15px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      background: white;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .panel .btn {
+      width: 100%;
+      margin: 20px 0 5px;
+    }
+
+    .err {
+      color: #c0392b;
+      margin-top: 8px;
+    }
+
+    .hint {
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .dash {
+      max-width: 1250px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+
+    .dash h1, .dash h2 {
+      color: var(--dark);
+      margin: 20px 0 12px;
+    }
+
+    .float {
+      float: right;
+      width: 90px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    .shop {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .shop aside {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 3px 15px #00000012;
+      position: sticky;
+      top: 15px;
+    }
+
+    .shop aside h2 {
+      margin-top: 0;
+    }
+
+    .shop aside ul {
+      list-style: none;
+    }
+
+    .shop aside li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .shop aside button {
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 15px 0 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px #0000000e;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card strong {
+      color: var(--dark);
+      font-size: 16px;
+    }
+
+    .card .btn {
+      margin-top: auto;
+    }
+
+    .cat {
+      color: var(--green);
+      margin: 25px 0 10px;
+    }
+
+    .place {
+      background: var(--sand);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+    }
+
+    .scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin: 15px 0 25px;
+      background: white;
+      border-radius: 8px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: var(--dark);
+      color: white;
+    }
+
+    td input {
+      min-width: 90px;
+    }
+
+    .add, .co {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px 0;
+      box-shadow: 0 3px 15px #0000000c;
+    }
+
+    .co {
+      max-width: 650px;
+    }
+
+    .upi {
+      background: var(--sand);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .qr {
+      width: 130px;
+      height: 130px;
+      margin: 15px auto;
+      background: white;
+      border: 8px solid white;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+      color: var(--green);
+    }
+
+    .track {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    .road {
+      background: #ddd;
+      height: 10px;
+      border-radius: 10px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+
+    .road i {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      position: relative;
+      transition: width .5s;
+    }
+
+    .track ol {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      list-style-position: inside;
+      font-size: 12px;
+    }
+
+    .track li.done {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .bill {
+      background: white;
+      max-width: 750px;
+      padding: 30px;
+      margin: 20px auto;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--dark);
+      color: white;
+      padding: 12px 22px;
+      border-radius: 8px;
+      z-index: 10;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 750px) {
+      nav {
+        padding: 15px;
+      }
+
+      nav a {
+        margin-left: 8px;
+        font-size: 13px;
+      }
+
+      .bands {
+        grid-template-columns: 1fr;
+      }
+
+      .login {
+        grid-template-columns: 1fr;
+        margin: 15px auto;
+      }
+
+      .side {
+        padding: 30px 20px;
+      }
+
+      .shop {
+        grid-template-columns: 1fr;
+      }
+
+      .shop aside {
+        position: static;
+      }
+
+      .dash {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a class="brand" href="#">Smart Meal</a>
+    <div>
+      <a href="#customer">Customer</a>
+      <a href="#admin">Admin</a>
+    </div>
+  </nav>
+
+  <main id="app"></main>
+
+  <footer>
+    <p>Smart Meal Kitchen | Fresh Food, Happy Life</p>
+    <p>Hyderabad, Telangana, India</p>
+  </footer>
+
+  <script src="./src/app.js"></script>
+
+</body>
+</html>
