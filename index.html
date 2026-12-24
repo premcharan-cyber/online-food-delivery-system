@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodExpress | Fresh food, delivered</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">🍽️ FoodExpress</a><span class="tagline">Fresh food. Happy moments.</span><button class="cart-pill" id="cartButton">Cart <span id="cartCount">0</span></button></header>
+<main>
+  <section class="hero"><div><p class="eyebrow">GOOD FOOD, GOOD MOOD</p><h1>Your favourites,<br><em>delivered fresh.</em></h1><p class="hero-copy">Explore tasty picks, add them to your cart and place your order in a few clicks.</p><a class="primary-link" href="#menu">Explore menu ↓</a></div><div class="hero-art" aria-hidden="true"><span>🍕</span><span>🍔</span><span>🍟</span><b>YUM!</b></div></section>
+  <section class="section" id="menu"><div class="section-heading"><div><p class="eyebrow">MADE FOR YOUR CRAVINGS</p><h2>Popular menu</h2></div><span class="muted">Choose your favourites</span></div>
+    <div class="menu-grid">{% for item in menu %}<article class="food-card"><div class="food-art">{{ item.emoji }}</div><div class="food-info"><span class="category">{{ item.category }}</span><h3>{{ item.name }}</h3><p>{{ item.description }}</p><div class="food-bottom"><strong>₹{{ item.price }}</strong><button class="add-button" data-id="{{ item.id }}">Add +</button></div></div></article>{% endfor %}</div>
+  </section>
+  <section class="order-section" id="checkout"><div><p class="eyebrow">READY WHEN YOU ARE</p><h2>Your cart</h2><p class="muted">Review your items before placing an order.</p><div id="cartItems" class="cart-items"><p class="empty">Your cart is empty. Add something delicious!</p></div><div class="total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div></div>
+  <form id="orderForm" class="checkout-card"><h2>Delivery details</h2><label>Your name<input name="customer" maxlength="80" required placeholder="Enter your name"></label><label>Phone number<input name="phone" maxlength="25" required inputmode="tel" placeholder="Enter phone number"></label><label>Delivery address<textarea name="address" maxlength="500" rows="3" required placeholder="House number, street, area"></textarea></label><button class="submit-button" type="submit">Place order</button><p class="fine-print">Demo project: payment is not collected on this website.</p><p id="orderMessage" role="status" class="message"></p></form></section>
+</main><footer>© 2026 FoodExpress · Student AWS demo project</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
