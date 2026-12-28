@@ -1,3 +1,4 @@
+BTW It was still under development em project raa nayana
 # FoodExpress — Online Food Ordering Website
 
 A responsive student project with a Flask/Python backend and HTML/CSS/JavaScript frontend. It supports **local mode out of the box** and optional **Amazon DynamoDB mode**. EC2 is the deployment host and IAM supplies the instance permissions.
